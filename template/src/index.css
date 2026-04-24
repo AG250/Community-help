@@ -1,0 +1,20 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #d97706; /* amber-600 */
+  --color-background: #FDFBF7; /* from Professional Polish theme */
+  --color-surface: #ffffff;
+  --color-text-main: #292524; /* stone-800 */
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: var(--color-background);
+  color: var(--color-text-main);
+  margin: 0;
+}
+
+.card {
+  @apply bg-white rounded-xl shadow-sm border border-stone-200 p-4 shrink-0;
+}

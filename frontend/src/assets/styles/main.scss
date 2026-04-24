@@ -1,0 +1,367 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+:root {
+  /* Template 配色方案 - Amber/Stone 主题 */
+  --color-primary: #d97706;
+  --color-primary-light: #f59e0b;
+  --color-primary-dark: #b45309;
+  --color-primary-bg: #fef3c7;
+  
+  --color-background: #FDFBF7;
+  --color-surface: #ffffff;
+  --color-text-main: #292524;
+  --color-text-secondary: #78716c;
+  --color-text-light: #a8a29e;
+  
+  --color-stone-50: #fafaf9;
+  --color-stone-100: #f5f5f4;
+  --color-stone-200: #e7e5e4;
+  --color-stone-300: #d6d3d1;
+  --color-stone-400: #a8a29e;
+  --color-stone-500: #78716c;
+  --color-stone-600: #57534e;
+  --color-stone-700: #44403c;
+  --color-stone-800: #292524;
+  --color-stone-900: #1c1917;
+  
+  --color-amber-50: #fffbeb;
+  --color-amber-100: #fef3c7;
+  --color-amber-200: #fde68a;
+  --color-amber-300: #fcd34d;
+  --color-amber-400: #fbbf24;
+  --color-amber-500: #f59e0b;
+  --color-amber-600: #d97706;
+  --color-amber-700: #b45309;
+  --color-amber-800: #92400e;
+  --color-amber-900: #78350f;
+  
+  --color-emerald-50: #ecfdf5;
+  --color-emerald-100: #d1fae5;
+  --color-emerald-500: #10b981;
+  --color-emerald-600: #059669;
+  --color-emerald-700: #047857;
+  
+  /* 兼容旧变量名 */
+  --primary-color: var(--color-primary);
+  --primary-light: var(--color-primary-light);
+  --primary-dark: var(--color-primary-dark);
+  --primary-bg: var(--color-primary-bg);
+  --text-primary: var(--color-text-main);
+  --text-secondary: var(--color-text-secondary);
+  --text-light: var(--color-text-light);
+  --bg-primary: var(--color-background);
+  --bg-white: var(--color-surface);
+  --bg-light: var(--color-stone-50);
+  --border-color: var(--color-stone-200);
+  
+  /* 阴影 */
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+  
+  /* 圆角 */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 18px;
+  --radius-full: 9999px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--color-text-main);
+  background-color: var(--color-background);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+ul, ol {
+  list-style: none;
+}
+
+/* 容器 */
+.container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* 页面标题 */
+.page-title {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--color-text-main);
+  margin-bottom: 20px;
+  letter-spacing: -0.5px;
+}
+
+/* 卡片样式 - Template 风格 */
+.card {
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  padding: 24px;
+  transition: all 0.3s ease;
+  border: 1px solid var(--color-stone-200);
+
+  &:hover {
+    box-shadow: var(--shadow-md);
+  }
+}
+
+/* 按钮样式 */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 20px;
+  font-size: 14px;
+  font-weight: 500;
+  border-radius: var(--radius-md);
+  border: none;
+  cursor: pointer;
+  transition: all 0.25s ease;
+
+  &-primary {
+    background-color: var(--color-primary);
+    color: white;
+
+    &:hover {
+      background-color: var(--color-primary-dark);
+    }
+  }
+
+  &-secondary {
+    background-color: var(--color-stone-800);
+    color: white;
+
+    &:hover {
+      background-color: var(--color-stone-700);
+    }
+  }
+
+  &-outline {
+    background-color: transparent;
+    border: 1px solid var(--color-stone-200);
+    color: var(--color-text-secondary);
+
+    &:hover {
+      background-color: var(--color-stone-50);
+      color: var(--color-text-main);
+    }
+  }
+}
+
+/* 标签样式 */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: var(--radius-full);
+
+  &-primary {
+    background-color: var(--color-amber-100);
+    color: var(--color-amber-800);
+  }
+
+  &-success {
+    background-color: var(--color-emerald-100);
+    color: var(--color-emerald-700);
+  }
+
+  &-warning {
+    background-color: #fef3c7;
+    color: #d97706;
+  }
+
+  &-info {
+    background-color: var(--color-stone-100);
+    color: var(--color-stone-600);
+  }
+}
+
+/* Element Plus 样式覆盖 */
+.el-button {
+  border-radius: var(--radius-md) !important;
+  font-weight: 500 !important;
+  transition: all 0.25s ease !important;
+
+  &--primary {
+    background-color: var(--color-primary) !important;
+    border-color: var(--color-primary) !important;
+
+    &:hover {
+      background-color: var(--color-primary-dark) !important;
+      border-color: var(--color-primary-dark) !important;
+    }
+  }
+  
+  &--default {
+    &:hover {
+      color: var(--color-primary) !important;
+      border-color: var(--color-primary) !important;
+      background-color: var(--color-amber-50) !important;
+    }
+  }
+}
+
+.el-card {
+  border-radius: var(--radius-lg) !important;
+  border: 1px solid var(--color-stone-200) !important;
+  box-shadow: var(--shadow-sm) !important;
+  transition: all 0.3s ease !important;
+
+  &:hover {
+    box-shadow: var(--shadow-md) !important;
+  }
+
+  :deep(.el-card__header) {
+    border-bottom: 1px solid var(--color-stone-200) !important;
+    padding: 16px 20px !important;
+  }
+
+  :deep(.el-card__body) {
+    padding: 20px !important;
+  }
+}
+
+.el-tag {
+  border-radius: var(--radius-full) !important;
+  font-weight: 600 !important;
+  
+  &.el-tag--primary {
+    background-color: var(--color-amber-100) !important;
+    color: var(--color-amber-800) !important;
+    border-color: var(--color-amber-200) !important;
+  }
+  
+  &.el-tag--success {
+    background-color: var(--color-emerald-100) !important;
+    color: var(--color-emerald-700) !important;
+    border-color: var(--color-emerald-200) !important;
+  }
+}
+
+.el-input__wrapper {
+  border-radius: var(--radius-md) !important;
+  box-shadow: none !important;
+  border: 1px solid var(--color-stone-200) !important;
+  transition: all 0.25s ease !important;
+
+  &:hover {
+    border-color: var(--color-primary-light) !important;
+  }
+
+  &.is-focus {
+    border-color: var(--color-primary) !important;
+    box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.1) !important;
+  }
+}
+
+.el-pagination {
+  .el-pager li {
+    border-radius: var(--radius-md) !important;
+    font-weight: 500 !important;
+    transition: all 0.25s ease !important;
+
+    &.is-active {
+      background-color: var(--color-primary) !important;
+      color: white !important;
+    }
+
+    &:hover {
+      color: var(--color-primary) !important;
+    }
+  }
+}
+
+.el-tabs {
+  .el-tabs__item {
+    font-weight: 500 !important;
+    transition: all 0.25s ease !important;
+
+    &.is-active {
+      color: var(--color-primary) !important;
+    }
+  }
+
+  .el-tabs__active-bar {
+    background-color: var(--color-primary) !important;
+  }
+
+  .el-tabs__nav-wrap::after {
+    background-color: var(--color-stone-200) !important;
+  }
+}
+
+.el-empty {
+  :deep(.el-empty__description) {
+    color: var(--color-text-secondary) !important;
+  }
+}
+
+/* 滚动条样式 */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-stone-100);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-stone-300);
+  border-radius: 4px;
+  transition: background 0.25s ease;
+
+  &:hover {
+    background: var(--color-stone-400);
+  }
+}
+
+/* 隐藏滚动条 */
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* 导航链接样式 */
+.nav-link {
+  color: var(--color-text-secondary);
+  transition: color 0.2s ease;
+  
+  &:hover {
+    color: var(--color-primary);
+  }
+}
+
+.nav-link-active {
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+/* 修复图标尺寸异常 */
+.el-icon {
+  font-size: 16px;
+}
